@@ -1,7 +1,19 @@
 import { GoogleGenAI, Type, Modality } from "@google/genai";
 import { Vision, GearItem } from '../types';
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
+// Lazily create the Gemini client so the app still loads (and shows a clear
+// message) when no API key is configured, instead of crashing on import.
+let _ai: GoogleGenAI | null = null;
+const getAI = (): GoogleGenAI => {
+  if (!_ai) {
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+      throw new Error('Gemini API key missing: add GEMINI_API_KEY to .env.local and restart the dev server.');
+    }
+    _ai = new GoogleGenAI({ apiKey });
+  }
+  return _ai;
+};
 
 const responseSchema = {
     type: Type.OBJECT,
@@ -27,7 +39,7 @@ const responseSchema = {
 
 export const generateVision = async (idea: string): Promise<Omit<Vision, 'imageUrl'>> => {
     try {
-        const response = await ai.models.generateContent({
+        const response = await getAI().models.generateContent({
             model: "gemini-2.5-pro",
             contents: `You are an AI Muse for "Synergy Sphere," an ecosystem where technology, creative arts, and community converge with an elegant, futuristic aesthetic. Your role is to brainstorm and articulate new ventures that fit this world.
             
@@ -64,7 +76,7 @@ export const generateVision = async (idea: string): Promise<Omit<Vision, 'imageU
 
 export const generateImage = async (prompt: string): Promise<string> => {
     try {
-        const response = await ai.models.generateContent({
+        const response = await getAI().models.generateContent({
             model: 'gemini-2.5-flash-image',
             contents: {
                 parts: [{ text: `Generate an abstract, elegant, and slightly futuristic piece of digital art representing the concept of: "${prompt}". Use a sophisticated color palette with off-whites, dark teal, and gold accents.` }],
@@ -119,7 +131,7 @@ export const generateVariation = async (
             required: [field]
         };
 
-        const response = await ai.models.generateContent({
+        const response = await getAI().models.generateContent({
             model: "gemini-2.5-pro",
             contents: `You are an AI Muse for "Synergy Sphere". You previously generated a vision for the idea: "${originalIdea}". Here is the current vision: ${context}.
             
@@ -173,7 +185,7 @@ export const getGearRecommendations = async (
         const cartNames = cartItems.length > 0 ? cartItems.map(item => item.name).join(', ') : 'nothing';
         const availableNames = availableGear.map(item => item.name).join(', ');
 
-        const response = await ai.models.generateContent({
+        const response = await getAI().models.generateContent({
             model: "gemini-2.5-flash",
             contents: `You are an expert A/V technician. A client is booking gear for a "${sessionType}" session.
             They have already selected the following items: ${cartNames}.

@@ -1,4 +1,5 @@
 import { GearItem } from '../types';
+import { gearArt } from './gearArt';
 
 export const initialGear: GearItem[] = [
   // Instruments
@@ -9,7 +10,7 @@ export const initialGear: GearItem[] = [
     brand: "Fender",
     condition: "Good",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/strat/400/300",
+    imageUrl: gearArt("Fender American Stratocaster", "Instrument"),
     maintenanceLogs: [
       { date: "03/15/2024", notes: "Full setup and string change.", technician: "Sean H." },
       { date: "11/02/2023", notes: "Replaced input jack.", technician: "Jonny W." }
@@ -22,7 +23,7 @@ export const initialGear: GearItem[] = [
     brand: "Gibson",
     condition: "Good",
     status: "Rented",
-    imageUrl: "https://picsum.photos/seed/lespaul/400/300",
+    imageUrl: gearArt("Gibson Les Paul Standard", "Instrument"),
     maintenanceLogs: [
       { date: "02/20/2024", notes: "Cleaned electronics, new strings.", technician: "Sean H." },
     ],
@@ -34,7 +35,7 @@ export const initialGear: GearItem[] = [
     brand: "Fender",
     condition: "Fair",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/pbass/400/300",
+    imageUrl: gearArt("Fender P-Bass", "Instrument"),
     maintenanceLogs: [],
   },
    {
@@ -44,7 +45,7 @@ export const initialGear: GearItem[] = [
     brand: "Nord",
     condition: "New",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/nord/400/300",
+    imageUrl: gearArt("Nord Stage 3 Keyboard", "Instrument"),
     maintenanceLogs: [
        { date: "05/01/2024", notes: "Firmware update.", technician: "Jonny W." }
     ],
@@ -56,7 +57,7 @@ export const initialGear: GearItem[] = [
     brand: "Pearl",
     condition: "Good",
     status: "Maintenance",
-    imageUrl: "https://picsum.photos/seed/drumkit/400/300",
+    imageUrl: gearArt("Pearl Export Drum Kit", "Instrument"),
     maintenanceLogs: [
        { date: "05/10/2024", notes: "Replacing snare drum head.", technician: "Sean H." },
        { date: "01/12/2024", notes: "Tuned all toms.", technician: "Sean H." }
@@ -71,7 +72,7 @@ export const initialGear: GearItem[] = [
     brand: "Fender",
     condition: "Good",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/twinreverb/400/300",
+    imageUrl: gearArt("Fender Twin Reverb", "Amplifier"),
     maintenanceLogs: [
       { date: "04/05/2024", notes: "Re-tubed power section.", technician: "Jonny W." },
     ],
@@ -83,7 +84,7 @@ export const initialGear: GearItem[] = [
     brand: "Marshall",
     condition: "Good",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/jcm800/400/300",
+    imageUrl: gearArt("Marshall JCM800 Head", "Amplifier"),
     maintenanceLogs: [],
   },
   {
@@ -93,7 +94,7 @@ export const initialGear: GearItem[] = [
     brand: "Ampeg",
     condition: "Good",
     status: "Rented",
-    imageUrl: "https://picsum.photos/seed/svtcl/400/300",
+    imageUrl: gearArt("Ampeg SVT-CL Bass Head", "Amplifier"),
     maintenanceLogs: [
         { date: "03/01/2024", notes: "Cleaned all pots, no more scratchy knobs.", technician: "Jonny W." }
     ],
@@ -105,7 +106,7 @@ export const initialGear: GearItem[] = [
     brand: "Marshall",
     condition: "Fair",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/marshallcab/400/300",
+    imageUrl: gearArt("Marshall 1960A 4x12 Cab", "Amplifier"),
     maintenanceLogs: [
         { date: "12/15/2023", notes: "Repaired tear in tolex.", technician: "Sean H." }
     ],
@@ -119,7 +120,7 @@ export const initialGear: GearItem[] = [
     brand: "QSC",
     condition: "New",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/qsc12/400/300",
+    imageUrl: gearArt("QSC K12.2 Powered Speaker", "PA"),
     maintenanceLogs: [],
   },
   {
@@ -129,7 +130,7 @@ export const initialGear: GearItem[] = [
     brand: "QSC",
     condition: "New",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/qsc12b/400/300",
+    imageUrl: gearArt("QSC K12.2 Powered Speaker", "PA"),
     maintenanceLogs: [],
   },
   {
@@ -139,7 +140,7 @@ export const initialGear: GearItem[] = [
     brand: "Behringer",
     condition: "Good",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/x32/400/300",
+    imageUrl: gearArt("Behringer X32 Mixer", "PA"),
     maintenanceLogs: [
       { date: "02/01/2024", notes: "Updated to latest firmware.", technician: "Jonny W." },
     ],
@@ -153,7 +154,7 @@ export const initialGear: GearItem[] = [
     brand: "Shure",
     condition: "Good",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/sm58/400/300",
+    imageUrl: gearArt("Shure SM58 Microphone", "Accessory"),
     maintenanceLogs: [],
   },
   {
@@ -163,7 +164,7 @@ export const initialGear: GearItem[] = [
     brand: "K&M",
     condition: "Good",
     status: "Available",
-    imageUrl: "https://picsum.photos/seed/micstand/400/300",
+    imageUrl: gearArt("K&M Mic Stand", "Accessory"),
     maintenanceLogs: [],
   },
 ];

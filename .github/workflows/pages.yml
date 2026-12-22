@@ -25,7 +25,7 @@ jobs:
       - name: Install
         run: npm ci
         working-directory: .
-      - name: Build (no API key: the public site runs in demo mode)
+      - name: Build (public demo, no API key)
         run: npm run build
         working-directory: .
       - name: Publish to gh-pages
